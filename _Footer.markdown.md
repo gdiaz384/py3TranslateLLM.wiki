@@ -1,0 +1,1 @@
+Back to [Wiki home page](https://github.com/gdiaz384/py3TranslateLLM/wiki).
