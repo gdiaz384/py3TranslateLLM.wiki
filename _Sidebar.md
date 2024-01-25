@@ -1,5 +1,4 @@
-#sidebar1 a
+### py3TranslateLLM
 
-2
-
-home page
+Main Page: [py3TranslateLLM](//github.com/gdiaz384/py3TranslateLLM)
+Releases: [py3TranslateLLM/releases](//github.com/gdiaz384/py3TranslateLLM/releases)
