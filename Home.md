@@ -29,6 +29,10 @@
 - TODO: fairseq resources
 - TODO: Sugoi resources
 
+### Uncategorized
+
+- TODO: Uncategorized
+
 ## Theory
 
 - AIs, NMT, Language Models, and LLMs
