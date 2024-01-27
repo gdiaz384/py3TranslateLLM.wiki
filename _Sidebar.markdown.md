@@ -1,4 +1,4 @@
-## py3TranslateLLM
+[## py3TranslateLLM
 
 - Main Page: [py3TranslateLLM](//github.com/gdiaz384/py3TranslateLLM)
 - Releases: [py3TranslateLLM/releases](//github.com/gdiaz384/py3TranslateLLM/releases)
@@ -39,3 +39,4 @@
 - Command Line Interfaces (CLI)
 - Text encoding
 - Licensing
+](https://github.com/gdiaz384/py3TranslateLLM/wiki/Importing-and-exporting-from-Translator--)
