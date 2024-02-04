@@ -4,6 +4,8 @@
 
 Sugoi Translator is a wrapper for [fairseq](//github.com/facebookresearch/fairseq) that comes preconfigured to support JPN->ENG translation. When this guide refers to 'Sugoi', it refers to 'Sugoi Offline Translator 4.0' which comes bundled with 'Sugoi Toolkit' versions 6.0/7.0.
 
+fairseq itself relies on PyTorch as the backend engine for many of its services. PyTorch is an open-source tensor library designed for deep learning that has both CPU and GPU modes (CUDA, ROCm). There is also a Windows plugin for DirectML.
+
 fairseq, and thus Sugoi, uses [PyTorch](//pytorch.org), a Machine Learning framework, as its main engine for data processing. In other words, getting fairseq and Sugoi to support GPU processing really just means getting PyTorch to work work as intended. As long as PyTorch is configured properly to use the GPU for processing, it can expose that capability to fairseq/Sugoi for much faster inferencing.
 
 ```
@@ -70,6 +72,9 @@ CUDA 10.2 | >= 440.33 | >=441.22
 CUDA 11.x | >= 450.80.02 | >=452.39
 CUDA 12.x | >=525.60.13 | >=527.41
 
+- CUDA 12 might be better for GeForce RTX 4000 Series cards, and CUDA 11 might be better for earlier generations.
+- For optimal performance, test each CUDA version on the local system and compare the results.
+
 ## Installing PyTorch GPU for fairseq (Not for Sugoi)
 
 - **Important**: fairseq CPU should already be working. If it is not, then please follow [this guide](//github.com/gdiaz384/py3TranslateLLM/wiki/fairseq-Installation-Guide) before continuing further.
@@ -81,9 +86,8 @@ CUDA 12.x | >=525.60.13 | >=527.41
         - `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118`
     - Latest stable PyTorch Windows/Linux GPU for CUDA 12.1 Syntax:
         - `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121`
-    - Previous versions (CPU + GPU): [pytorch.org/get-started/previous-versions](//pytorch.org/get-started/previous-versions)
+    - Previous versions (CPU + GPU): [pytorch.org/get-started/previous-versions](//pytorch.org/get-started/previous-versions).
 - `pip install tensorboardX`
-
 
 ## Installing PyTorch GPU for Sugoi
 
@@ -91,7 +95,7 @@ CUDA 12.x | >=525.60.13 | >=527.41
 
 - Sugoi Offline Translator 4.0 comes prepackaged with Python 3.9, an old version of PyTorch CPU, and other associated libraries.
 - These instructions to get Sugoi working with CUDA via PyTorch attempt to work with the prepackaged Python version distributed with Sugoi, but that means the paths can become impossible to read.
-- The commands entered in **Installing PyTorch GPU for fairseq** and ** Installing PyTorch GPU for Sugoi** are exactly the same, but the binaries used to process those commands are not.
+- The commands entered in **Installing PyTorch GPU for fairseq** and **Installing PyTorch GPU for Sugoi** are exactly the same, but the binaries used to process those commands are not.
 
 ### Determine and set the correct paths
 
@@ -117,7 +121,10 @@ set pythonExe=
         - Right-click the title bar on the command prompt Window.
         - Make sure "Insert Mode" and "QuickEdit Mode" are both checked.
         - OK
-        - Right-click in the main command prompt window. That should paste the text.
+        - Right-click in the main command prompt window. That should paste the text. Example:
+```
+set pythonExe="D:\Sugoi-Toolkit-V7.0_New_Year\Sugoi_Translator_Toolkit_V7\Code\Power-Source\Python39\python.exe"
+```
 - Press Enter.
 - The `pythonExe` variable can be invoked by surrounding it with `%`. Example: `%pythonExe%`
     - In Batch, the native Windows scripting language, the case does not matter.
@@ -128,7 +135,10 @@ set pythonExe=
 ```
 set pipExe=
 ```
-- Paste the location of pip into the command prompt window after the `=` and and press Enter.
+- Paste the location of pip into the command prompt window after the `=` and and press Enter. Example:
+```
+set pipExe="D:\Sugoi-Toolkit-V7.0_New_Year\Sugoi_Translator_Toolkit_V7\Code\Power-Source\Python39\Scripts\pip.exe"
+```
 - Python and pip can be invoked together to use the correct paths by entering one executable after the other. Example: `python.exe pip.exe`
 - Since they are both variables, the syntax is: `%pythonExe% %pipExe%`
 - To get the current version of pip and confirm it is working with the embedded environment, enter: 
@@ -153,14 +163,18 @@ Then the paths are not correct. Troubleshoot before proceding further.
 - If the CPU version of PyTorch is currently installed, uninstall it:
     - `%pythonExe% %pipExe% uninstall torch torchvision torchaudio`
 - [pytorch.org](//pytorch.org) has a table showing the official installation commands based upon the selected cells.
-- Replace their `pip3` syntax with the updated syntax of `%pythonExe% %pipExe%` that uses the local Sugoi environment.
+    - Replace their `pip3` syntax with the updated syntax of `%pythonExe% %pipExe%` that uses the local Sugoi environment.
     - The commands should otherwise be the same.
 - Please refer to the official installation table, but here are some examples:
     - Latest stable PyTorch Windows/Linux GPU for CUDA 11.8 Syntax:
-        - `%pythonExe% %pipExe% install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118`
-    - Latest stable PyTorch Windows/Linux GPU for CUDA 12.1 Syntax:
-        - `%pythonExe% %pipExe% install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121`
-    - Previous versions (CPU + GPU): [pytorch.org/get-started/previous-versions](//pytorch.org/get-started/previous-versions)
+```
+%pythonExe% %pipExe% install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+```
+- Latest stable PyTorch Windows/Linux GPU for CUDA 12.1 Syntax:
+```
+%pythonExe% %pipExe% install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+- Previous versions (CPU + GPU): [pytorch.org/get-started/previous-versions](//pytorch.org/get-started/previous-versions)
 
 ## Verify that CUDA is available in PyTorch:
 
@@ -171,8 +185,8 @@ Launch a command prompt and launch the Python interpreter:
 ```
 python
 ```
-- If using Sugoi, then launch python using `%pythonExe%` instead.
-- Next, enter the following
+- If using Sugoi, then launch Python using `%pythonExe%` instead.
+- Next, enter the following:
 ```
 import torch
 torch.cuda.is_available()
@@ -199,7 +213,7 @@ if torch.cuda.is_available() == True:
     print( ' torch.version.cuda=' + str(torch.version.cuda) )
 ```
 - Then run it as: `python testTorch.py`
-- If using Sugoi, then launch python using `%pythonExe% testTorch.py` instead.
+    - If using Sugoi, then launch python using `%pythonExe% testTorch.py` instead.
 - If everything is working, it should print out something like:
 ```
 torch.version=2.1.2+cu118
@@ -217,8 +231,7 @@ Or:
 torch library is not available
 #And then crashes.
 ```
-Then something went wrong installing torch or CUDA.
-
+Then something went wrong installing torch or CUDA. Troubleshoot as needed.
 
 ## Updating fairseq to use GPU
 
@@ -241,7 +254,7 @@ model = TransformerModel.from_pretrained(
 model.cuda()
 ```
 
-The assigned handle, `model` in the above example, is going to be different depending on the code used to invoke the model but it will always be a variable with the constructor `TransformerModel.from_pretrained()`.
+The assigned handle, `model` in the above example, is going to be different depending on the code used to invoke the model but it will always be a variable with the constructor `TransformerModel.from_pretrained()`. Adjust the handle as needed.
 
 ### For Sugoi:
 
@@ -264,7 +277,7 @@ ja2en = TransformerModel.from_pretrained(
 
 # ja2en.cuda()
 ```
-Remove the two `#`. In Python, `#` means 'comment out the rest of the line'. Change it to:
+Remove the last `#`. In Python, `#` means 'comment out the rest of the line'. Change it to:
 ```
 ja2en = TransformerModel.from_pretrained(
     './japaneseModel/',
@@ -273,12 +286,11 @@ ja2en = TransformerModel.from_pretrained(
     target_lang = "en",
     bpe='sentencepiece',
     sentencepiece_model='./fairseq/spmModels/spm.ja.nopretok.model',
-    is_gpu=True
+    # is_gpu=True
 )
 
 ja2en.cuda()
 ```
-
 - Save the file.
 - Relaunch Sugoi.
 - Test Sugoi.
@@ -291,7 +303,6 @@ With some caveats, CUDA supports compatibility between minor versions transparen
 - The last WHQL driver for Windows 7 is 474.11 released on 2022Dec20 and supports up to CUDA 11.4.
 - CUDA 11.4 was added on Windows with Nvidia driver version 465.
 - Thus, if using a driver version older than 465, update it to the last WHQL driver available for Windows 7/8: 474.11.
-- If using a driver version older than 465, update it from here: 
     - [www.nvidia.com/download/find.aspx](//www.nvidia.com/download/find.aspx)
     - Use the WHQL drivers. Game Ready Drivers do not support Windows 7/8.x.
 
@@ -337,4 +348,31 @@ The installation order starts roughly the same as above:
     - https://rocm.docs.amd.com/projects/install-on-windows/en/latest/reference/system-requirements.html
     - https://rocm.docs.amd.com/projects/install-on-windows/en/latest/reference/component-support.html
     - https://rocm.docs.amd.com/projects/radeon/en/latest/docs/compatibility.html
+
+### Microsoft DirectML
+
+- One alternative is to use Microsoft's DirectML implementation.
+- DirectML provides GPU acceleration for machine learning based on the DirectX 12 API, which means it is a Windows only machine learning framework.
+- Requirements:
+    - Windows 1703/1903.
+    - DirectX 12 capable GPU (Nvidia, AMD, Intel, Qualcomm).
+    - PyTorch 1.3.0
+```
+Data Collection Notice
+The software may collect information about you and your use of the software and send it to Microsoft. Microsoft may use this information to provide services and improve our products and services. There are also some features in the software that may enable you and Microsoft to collect data from users of your applications. If you use these features, you must comply with applicable law, including providing appropriate notices to users of your applications together with a copy of Microsoft's privacy statement. Our privacy statement is located at https://go.microsoft.com/fwlink/?LinkID=824704. You can learn more about data collection and use in the help documentation and our privacy statement. Your use of the software operates as your consent to these practices.
+
+Specifically, in torch-directml, we are collecting the GPU device info and operators that fall back to CPU for improving operator coverage.
+```
+- Currently, in "Public Preview" and has a lot of bugs.
+- Documentation:
+    - https://pypi.org/project/torch-directml
+    - https://github.com/microsoft/DirectML
+    - https://github.com/microsoft/DirectML/tree/master/PyTorch
+    - Conflicting licenses: [Microsoft.AI.DirectML 1.13.0](//www.nuget.org/packages/Microsoft.AI.DirectML/1.13.0/License) vs [MIT](//github.com/microsoft/DirectML/blob/master/LICENSE)
+- Installation:
+    - `pip install torch-directml`
+    - Add the following import statment near the top of the server.py file: `import torch_directml`
+    - Update the handle of `TransformerModel.from_pretrained` with the following:
+        - `myHandle.to( torch_directml.device() )`
+        - replace `myHandle` with the actual handle used in the server.py file code.
 
